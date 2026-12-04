@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#002d62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Turni di Casa">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="description" content="Turni di Casa 2027: calendario 2027 per cinque persone, turnazioni personalizzabili e PDF A4 offline, senza rifiuti.">
+<title>Turni di Casa — 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<style>
+:root{--blue:#002d62;--blue2:#154d8b;--red:#ce1126;--redp:#fff0f1;--bg:#f6f8fb;--ink:#18314c;--muted:#63758b;--line:#dfe6ef;--white:#fff;--violet:#edeafa;--sand:#fff1d7;--mint:#dff4e9;--shadow:0 7px 26px rgba(2,29,64,.065)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7cb6ff;outline-offset:2px}a{color:var(--blue)}.shell{max-width:1480px;margin:auto;padding:22px 26px 55px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:23px}.brand{display:flex;align-items:center;gap:13px}.flag{width:48px;height:48px;border:3px solid white;border-radius:14px;box-shadow:0 3px 15px #112c4a19;overflow:hidden;background:conic-gradient(from 90deg at 50% 50%,var(--blue) 0deg 90deg,var(--red) 90deg 180deg,var(--blue) 180deg 270deg,var(--red) 270deg 360deg);position:relative;flex-shrink:0}.flag:before,.flag:after{content:"";position:absolute;background:white}.flag:before{height:8px;top:calc(50% - 4px);left:0;right:0}.flag:after{width:8px;left:calc(50% - 4px);top:0;bottom:0}.eyebrow{font-size:.73rem;font-weight:800;letter-spacing:1.6px;color:var(--red);text-transform:uppercase}.brand h1{font-size:1.48rem;letter-spacing:-.65px;margin:1px 0 0;color:var(--blue)}.top-right{display:flex;gap:11px;align-items:center}.small-text{font-size:.82rem;color:var(--muted)}.saved-indicator{display:flex;align-items:center;gap:7px;white-space:nowrap}.saved-indicator:before{content:"";height:7px;width:7px;background:#27966b;border-radius:50%}.btn{border:1px solid var(--line);padding:11px 15px;border-radius:11px;font-weight:750;background:#fff;color:var(--blue);display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:background .15s,transform .15s;text-decoration:none;white-space:nowrap}.btn:hover{background:#eff5fb}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#12447f}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}.btn.ghost{border-color:transparent;background:transparent}.btn.small{padding:8px 12px;font-size:.82rem}.btn.square{width:40px;height:40px;padding:0;font-size:1.3rem}.btn.danger{color:var(--red);border-color:#f2c8ce}.tabs{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{position:relative;border:0;padding:13px 19px 15px;background:transparent;color:var(--muted);font-weight:750;white-space:nowrap}.tab:hover{color:var(--blue)}.tab.active{color:var(--blue)}.tab.active:after{content:"";position:absolute;bottom:0;left:17px;right:17px;height:3px;border-radius:8px;background:var(--red)}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}.hero h2{font-size:clamp(1.5rem,3vw,2.25rem);margin:0 0 5px;color:var(--blue);letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:.92rem}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.month-nav{display:flex;align-items:center;gap:9px}.month-nav select{min-width:145px}.select,.input{border:1px solid var(--line);background:white;border-radius:10px;color:var(--ink);padding:10px 12px;min-height:42px;width:100%;font-size:.91rem}.select{cursor:pointer}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:18px;align-items:start}.calendar-wrap{padding:17px}.calendar-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-bottom:7px;text-align:center}.weekday{font-size:.75rem;color:var(--muted);font-weight:800;padding:9px 0;text-transform:uppercase;letter-spacing:.7px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{background:#fff;min-height:111px;border:1px solid var(--line);border-radius:11px;text-align:left;padding:9px 9px 7px;position:relative;overflow:hidden;transition:.15s}.day:hover{border-color:#92add0;background:#fbfdff}.day.active{border:2px solid var(--blue);padding:8px 8px 6px;background:#f4f8ff}.day.empty{background:#f8fafd;border:1px solid #eef1f5;cursor:default}.day.sunday{background:#f5f7fb}.day .num{font-size:.85rem;font-weight:850;display:block;color:var(--blue);margin-bottom:7px}.day.sunday .num{color:#9aabbc}.day:has(.edited){box-shadow:inset 3px 0 0 var(--red)}.chips{display:flex;flex-direction:column;gap:3px;max-height:75px;overflow:hidden}.chip{padding:2px 5px;font-size:.69rem;line-height:1.35;border-radius:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:650}.chip.cook{background:#edf3fa;color:#174b87}.chip.dish{background:#fff0f1;color:#9e283a}.chip.bath{background:var(--violet);color:#55468e}.chip.laundry{background:var(--sand);color:#826019}.chip.balcony{background:var(--mint);color:#1b7453}.day .edited{position:absolute;right:8px;top:8px;height:7px;width:7px;border-radius:50%;background:var(--red)}.rightcol{display:grid;gap:14px}.detail{padding:18px}.detail-header{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px}.section-overline{color:var(--red);font-weight:850;letter-spacing:1.2px;font-size:.69rem;text-transform:uppercase}.detail h3{margin:3px 0 0;font-size:1.16rem;color:var(--blue);text-transform:capitalize}.field{display:grid;gap:5px;margin-bottom:11px}.field label{font-weight:700;font-size:.8rem}.field .hint{color:var(--muted);font-size:.75rem}.task-row{display:grid;grid-template-columns:91px 1fr;align-items:center;gap:9px;margin:9px 0}.task-name{font-size:.83rem;font-weight:740}.task-name .bullet{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.bul-cook{background:var(--blue2)}.bul-dish{background:var(--red)}.bul-bath{background:#977bcd}.bul-laundry{background:#dfb55b}.bul-balcony{background:#42aa7a}.task-row .select{font-size:.83rem;padding:7px 8px;min-height:37px}.task-row.is-edited .select{border-color:var(--red);background:#fff9f9}.hr{height:1px;background:var(--line);margin:15px 0}.mini-heading{font-size:.8rem;font-weight:850;color:var(--blue);margin:0 0 10px}.transfer{display:grid;gap:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.muted{font-size:.77rem;color:var(--muted);line-height:1.45}.hintbox{padding:11px 13px;background:#edf4fc;border:1px solid #d9e7f7;border-radius:11px;font-size:.81rem;line-height:1.52;color:#28527f}.note{padding:13px;border-radius:12px;background:#fff8ec;color:#795720;font-size:.8rem;line-height:1.5}.btnrow{display:flex;gap:9px;flex-wrap:wrap}.stats{padding:16px}.stats h3,.agenda h3{margin:0 0 11px;font-size:.94rem;color:var(--blue)}.stats-line{display:grid;grid-template-columns:minmax(0,1fr) 55px;gap:9px;align-items:center;margin:8px 0;font-size:.82rem}.person-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meter{height:6px;border-radius:6px;background:#ecf1f7;overflow:hidden;margin-top:3px}.meter>span{height:100%;display:block;background:var(--blue);border-radius:6px}.stats-line b{text-align:right;font-size:.82rem}.agenda{padding:19px;margin-top:19px}.agenda .agenda-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}.agenda h3{margin:0}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:11px}.tbl{width:100%;border-collapse:collapse;min-width:670px;font-size:.81rem}.tbl th{background:var(--blue);color:white;padding:12px 9px;text-align:left;font-size:.76rem;white-space:nowrap}.tbl td{padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl tbody tr:nth-child(even){background:#f7f9fc}.tbl tbody tr:last-child td{border-bottom:0}.tbl .bath{background:#f1edfc}.tbl .laundry{background:#fff5e3}.tbl .balcony{background:#eaf8f0}.tbl tr[data-date]{cursor:pointer}.tbl tr[data-date]:hover{background:#e7f2ff}.tbl .mod{color:var(--red);font-weight:800}.narrow{max-width:1070px}.titleblock{margin-bottom:20px}.titleblock h2{font-size:1.85rem;color:var(--blue);margin:0 0 5px;letter-spacing:-.7px}.titleblock p{margin:0;color:var(--muted)}.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.config-card{padding:21px}.config-card h3{margin:0 0 6px;color:var(--blue);font-size:1.04rem}.config-card p{font-size:.79rem;line-height:1.45;color:var(--muted);margin:0 0 13px}.config-line{display:grid;grid-template-columns:minmax(115px,1fr) 1fr 1fr;gap:8px;align-items:center;margin-bottom:9px}.config-line .select{min-width:0}.config-line span{font-size:.78rem;font-weight:800}.config-line.header{font-size:.73rem;color:var(--muted)}.config-rot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.config-rot .field label{font-size:.72rem}.persons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.person-card{padding:18px}.person-card .pcode{height:32px;width:32px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:9px;font-weight:900;margin-bottom:12px}.person-card label{font-size:.8rem;font-weight:800;display:block;margin-bottom:6px}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.data-grid .card{padding:19px}.data-grid h3{margin:0 0 8px;color:var(--blue)}.data-grid p{font-size:.83rem;color:var(--muted);line-height:1.5;min-height:53px;margin:0 0 15px}.footer{text-align:center;color:#8796a8;font-size:.78rem;margin-top:25px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,25px);background:var(--blue);color:white;padding:11px 18px;border-radius:12px;box-shadow:0 16px 46px #001f4055;opacity:0;pointer-events:none;transition:.2s;z-index:100;font-weight:700;font-size:.83rem;max-width:90vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}.subnote{border-left:3px solid var(--red);padding-left:10px;color:var(--muted);font-size:.82rem;margin-top:10px}.print-hint{color:var(--muted);font-size:.75rem;margin-top:9px}.hidden{display:none!important}input[type=file]{max-width:100%}
+@media(max-width:1090px){.layout{grid-template-columns:minmax(0,1fr) 292px}.day{padding:7px;min-height:101px}.day.active{padding:6px}.chips{max-height:73px}.chip{font-size:.63rem}}
+@media(max-width:840px){.shell{padding:14px 14px 40px}.top{align-items:flex-start}.top-right{display:flex;flex-direction:column;align-items:flex-end}.hero{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.detail{order:0}.stats{order:1}.day{min-height:110px}.config-grid{grid-template-columns:1fr}.persons-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.top{gap:6px}.brand{gap:9px}.brand h1{font-size:1.18rem}.flag{width:38px;height:38px;border-radius:10px}.top-right .small-text{font-size:.67rem}.top-right .btn{font-size:.7rem;padding:7px}.eyebrow{font-size:.6rem}.tab{font-size:.84rem;padding:11px 13px 14px}.tabs{margin-bottom:18px}.hero h2{font-size:1.5rem}.hero-actions{width:100%;justify-content:space-between}.hero-actions .btn{font-size:.78rem;padding:9px 11px}.month-nav select{min-width:116px}.calendar-wrap{padding:8px}.calendar-head,.calendar-grid{gap:3px}.weekday{font-size:.64rem;padding:8px 0}.day,.day.active{min-height:76px;border-radius:7px;padding:5px 3px}.day.active{padding:4px 2px}.day .num{font-size:.69rem;margin-bottom:6px;padding-left:2px}.chips{gap:2px;max-height:46px}.chip{font-size:.6rem;padding:2px 3px;letter-spacing:-.12px}.chip .label-prefix{display:none}.day .edited{height:5px;width:5px;top:5px;right:5px}.rightcol{grid-template-columns:1fr}.detail h3{font-size:1.12rem}.two{grid-template-columns:1fr 1fr}.persons-grid,.data-grid{grid-template-columns:1fr}.config-line{grid-template-columns:80px 1fr 1fr;gap:5px}.config-line .select{padding:7px 3px;font-size:.7rem}.config-rot{grid-template-columns:repeat(2,minmax(0,1fr))}.agenda{padding:11px}.top-right .btn span{display:none}}
+/* PWA installation guidance */
+.install-trigger{border-color:#b5c9e0;background:#edf5ff;color:var(--blue)}
+.install-dialog{border:0;border-radius:18px;max-width:min(95vw,465px);width:100%;box-shadow:0 24px 100px #001e4080;padding:25px;color:var(--ink);font-size:.95rem}
+.install-dialog::backdrop{background:rgba(3,19,39,.58)}
+.install-dialog h2{margin:0 0 8px;font-size:1.45rem;color:var(--blue)}
+.install-dialog p{line-height:1.55;color:var(--muted)}
+.install-dialog ol{margin:14px 0;padding-left:22px;line-height:1.65}
+.install-dialog .install-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.install-dialog .install-icon{width:42px;height:42px;border-radius:12px}
+@media(max-width:700px){.install-trigger{padding:9px 10px;font-size:.78rem}.install-trigger .icon-word{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="flag" aria-hidden="true"></div><div><div class="eyebrow">Organizzazione domestica</div><h1>Turni di Casa <span style="color:var(--red)">2027</span></h1></div></div>
+    <div class="top-right"><button class="btn small install-trigger" id="installAppButton" type="button">📲 <span class="icon-word">Installa app</span></button><div class="saved-indicator small-text" id="saveIndicator">Salvataggio locale attivo</div><button class="btn small" data-action="go-data">⚙ <span>Backup e dati</span></button></div>
+  </header>
+  <nav class="tabs" aria-label="Sezioni applicazione">
+    <button class="tab active" data-tab="calendar">Calendario</button>
+    <button class="tab" data-tab="rules">Turnazioni</button>
+    <button class="tab" data-tab="people">Persone</button>
+    <button class="tab" data-tab="data">PDF e dati</button>
+  </nav>
+  <main id="view" aria-live="polite"></main>
+  <footer class="footer">Turni di Casa · 2027 · I tuoi dati restano salvati in questo browser. Nessun rifiuto nel calendario.</footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="installGuide" class="install-dialog" aria-labelledby="installTitle">
+  <div class="install-bar"><img class="install-icon" src="icon-192.png" alt="Icona Turni di Casa"><button type="button" class="btn square" id="closeInstallGuide" aria-label="Chiudi">×</button></div>
+  <h2 id="installTitle">Installa Turni di Casa</h2>
+  <div id="installInstructions"><p>Per installare questa applicazione apri il link pubblicato sul tuo telefono.</p></div>
+  <button type="button" class="btn primary" id="installGuideOk">Ho capito</button>
+</dialog>
+<script>
+(()=>{'use strict';
+// La chiave storage resta invariata: gli aggiornamenti non cancellano i dati gia' salvati.
+const YEAR=2027,KEY='turni-di-casa-v1-2027';
+const CODES=['A','B','C','E','F']; // D/Chiara eliminata; mantenuti i codici precedenti per i backup
+const MONTHS=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const DAYS=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+const TASKS=[['cook','Cucina','cook'],['dish','Piatti','dish'],['bath','Bagno','bath'],['laundry','Lavatrice','laundry'],['balcony','Balcone','balcony']];
+// I due compiti settimanali liberati da Chiara ruotano equamente tra A, B, E, F.
+// Benjamin conserva cucina il martedi' e piatti il giovedi'; e' gia' impegnato entrambi i giorni.
+const defaults=()=>({version:2,year:YEAR,names:{A:'FRACHESCA',B:'FRANCIA',C:'BENJAMIN',E:'DULCE',F:'FRANCESCO'},rules:{ab:[{cook:'A',dish:'B'},{cook:'B',dish:'A'}],fixed:{1:{cook:'C',dish:'A'},3:{cook:'E',dish:'C'},4:{cook:'E',dish:'F'},5:{cook:'F',dish:'E'}},redistributed:{tueDish:['A','B','E','F'],thuCook:['E','F','A','B']},bath:['A','B','C','E','F'],laundry:['A','B','C'],balcony:['A','C']},overrides:{}});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+const utc=(y,m,d)=>new Date(Date.UTC(y,m,d));
+const dateFromIso=s=>utc(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const weekday=d=>(d.getUTCDay()+6)%7;
+const dayDiff=(a,b)=>Math.round((a.getTime()-b.getTime())/86400000);
+const weekNo=d=>Math.floor(dayDiff(d,utc(2026,10,2))/7);
+const cleanName=s=>String(s??'').replace(/[\r\n\t]/g,' ').trim().slice(0,30)||'Senza nome';
+function validated(input){
+ const x=defaults();if(!input||input.year!==YEAR)return x;
+ if(input.names&&typeof input.names==='object')for(const c of CODES)if(typeof input.names[c]==='string')x.names[c]=cleanName(input.names[c]);
+ const valid=c=>CODES.includes(c),r=input.rules||{};
+ if(Array.isArray(r.ab)&&r.ab.length===2)for(let k=0;k<2;k++)for(const t of ['cook','dish'])if(valid(r.ab[k]?.[t]))x.rules.ab[k][t]=r.ab[k][t];
+ // Conserva tutte le regole personalizzate che non appartengono ai due incarichi redistribuiti.
+ for(const [wd,t] of [[1,'cook'],[3,'dish'],[4,'cook'],[4,'dish'],[5,'cook'],[5,'dish']])if(valid(r.fixed?.[wd]?.[t]))x.rules.fixed[wd][t]=r.fixed[wd][t];
+ for(const kind of ['tueDish','thuCook']){
+  const arr=r.redistributed?.[kind];
+  if(Array.isArray(arr)&&arr.length===4)arr.forEach((v,i)=>{if(valid(v))x.rules.redistributed[kind][i]=v});
+ }
+ // Vecchie regole fissate manualmente su martedi'/giovedi' vengono rispettate su tutte le settimane.
+ if(!r.redistributed){
+  if(valid(r.fixed?.[1]?.dish))x.rules.redistributed.tueDish.fill(r.fixed[1].dish);
+  if(valid(r.fixed?.[3]?.cook))x.rules.redistributed.thuCook.fill(r.fixed[3].cook);
+ }
+ // I bagni passano da quattro a cinque persone, conservando prima possibile l'ordine preesistente.
+ if(Array.isArray(r.bath)&&r.bath.length===5){
+  r.bath.forEach((v,i)=>{if(valid(v))x.rules.bath[i]=v});
+ }else if(Array.isArray(r.bath)&&r.bath.length===4){
+  const prev=[...new Set(r.bath.filter(valid))];
+  x.rules.bath=[...prev,...CODES.filter(c=>!prev.includes(c))].slice(0,5);
+ }
+ for(const type of ['laundry','balcony'])if(Array.isArray(r[type])&&r[type].length===x.rules[type].length)r[type].forEach((v,i)=>{if(valid(v))x.rules[type][i]=v});
+ if(input.overrides&&typeof input.overrides==='object')for(const [date,entry] of Object.entries(input.overrides)){
+  if(!/^2027-\d\d-\d\d$/.test(date)||!entry||typeof entry!=='object')continue;
+  const d=dateFromIso(date);if(iso(d)!==date)continue;
+  const obj={};for(const [t] of TASKS)if(Object.prototype.hasOwnProperty.call(entry,t)&&(valid(entry[t])||entry[t]===''))obj[t]=entry[t];
+  // Gli override per D non sono piu' validi: torna la nuova rotazione per quel turno.
+  if(Object.keys(obj).length)x.overrides[date]=obj;
+ }
+ return x;
+}
+let state;let localAvailable=true;let migrated=false;
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw){
+  const prior=JSON.parse(raw);state=validated(prior);
+  if(prior.version!==2){
+   // Conserva una copia recuperabile prima di applicare la migrazione a cinque persone.
+   localStorage.setItem(KEY+'-backup-6-persone',raw);
+   localStorage.setItem(KEY,JSON.stringify(state));
+   migrated=true;
+  }
+ }else state=defaults();
+}catch(e){state=defaults();localAvailable=false}
+let view='calendar',month=0,selected='2027-01-04',filter='all',toastTimer;
+try{const remembered=localStorage.getItem(KEY+'-month');if(remembered!==null){const value=+remembered;if(value>=0&&value<=11)month=value}}catch(e){}
+selected=iso(utc(YEAR,month,Math.min(4,new Date(Date.UTC(YEAR,month+1,0)).getUTCDate())));
+const $=s=>document.querySelector(s);
+function notify(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localAvailable=true;$('#saveIndicator').textContent='Modifiche salvate sul dispositivo'}catch(e){localAvailable=false;$('#saveIndicator').textContent='Attenzione: salvataggio non disponibile';notify('Salvataggio non disponibile: usa Esporta backup JSON')}}
+function saveMonth(){try{localStorage.setItem(KEY+'-month',String(month))}catch(e){}}
+function person(c){return c?state.names[c]:'—'}
+function options(current,allowEmpty=true){return `${allowEmpty?'<option value="">— Nessuno —</option>':''}`+CODES.map(c=>`<option value="${c}" ${current===c?'selected':''}>${esc(state.names[c])} (${c})</option>`).join('')}
+function baseline(date){const d=typeof date==='string'?dateFromIso(date):date,wd=weekday(d),w=weekNo(d),result={cook:'',dish:'',bath:'',laundry:'',balcony:''};if(wd===6)return result;
+ if(wd===0||wd===2){const pair=state.rules.ab[((w%2)+2)%2];result.cook=pair.cook;result.dish=pair.dish}
+ else{result.cook=state.rules.fixed[wd].cook;result.dish=state.rules.fixed[wd].dish}
+ // I turni che prima spettavano a Chiara vengono distribuiti ogni quattro settimane.
+ if(wd===1)result.dish=state.rules.redistributed.tueDish[((w%4)+4)%4];
+ if(wd===3)result.cook=state.rules.redistributed.thuCook[((w%4)+4)%4];
+ if(wd===2||wd===5)result.bath=state.rules.bath[((w*2+(wd===5?1:0))%state.rules.bath.length+state.rules.bath.length)%state.rules.bath.length];
+ if(wd===5)result.laundry=state.rules.laundry[((w%state.rules.laundry.length)+state.rules.laundry.length)%state.rules.laundry.length];
+ if(wd===4)result.balcony=state.rules.balcony[((w%state.rules.balcony.length)+state.rules.balcony.length)%state.rules.balcony.length];
+ return result;
+}
+function actual(date){return {...baseline(date),...(state.overrides[date]||{})}}
+function isEdited(date,t){return Object.prototype.hasOwnProperty.call(state.overrides[date]||{},t)}
+function monthDays(m){const count=new Date(Date.UTC(YEAR,m+1,0)).getUTCDate();return Array.from({length:count},(_,i)=>iso(utc(YEAR,m,i+1)))}
+function capName(s){return s.length>13?s.slice(0,12)+'…':s}
+function monthStats(m){const s=Object.fromEntries(CODES.map(c=>[c,0]));for(const day of monthDays(m))for(const val of Object.values(actual(day)))if(val)s[val]++;return s}
+function page(tpl){$('#view').innerHTML=tpl;document.querySelectorAll('[data-tab]').forEach(n=>n.classList.toggle('active',n.dataset.tab===view))}
+function titleBlock(title,sub){return `<div class="titleblock"><h2>${title}</h2><p>${sub}</p></div>`}
+function render(){if(view==='calendar')renderCalendar();else if(view==='rules')renderRules();else if(view==='people')renderPeople();else renderData()}
+function renderCalendar(){
+ const dates=monthDays(month),fst=weekday(dateFromIso(dates[0])),weeks=Math.ceil((fst+dates.length)/7);
+ const nav=`<div class="hero"><div><div class="section-overline">Calendario annuale · 2027</div><h2>${MONTHS[month]} 2027</h2><p>5 persone · 5 attività · dal lunedì al sabato</p></div><div class="hero-actions"><div class="month-nav"><button aria-label="Mese precedente" class="btn square" data-action="prev" ${month===0?'disabled':''}>‹</button><select aria-label="Seleziona il mese" class="select" id="monthSelect">${MONTHS.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m}</option>`).join('')}</select><button aria-label="Mese successivo" class="btn square" data-action="next" ${month===11?'disabled':''}>›</button></div><button class="btn primary" data-action="pdf-month">↓ PDF A4</button></div></div>`;
+ let cells='';for(let i=0;i<weeks*7;i++){const n=i-fst+1;if(n<1||n>dates.length){cells+='<div class="day empty" aria-hidden="true"></div>';continue}const date=dates[n-1],v=actual(date),day=weekday(dateFromIso(date)),dots=isEdited(date,'cook')||Object.keys(state.overrides[date]||{}).length>0;
+ const chips=TASKS.filter(([t])=>v[t]).map(([t,label,css])=>`<div class="chip ${css}"><span class="label-prefix">${esc(label)} · </span>${esc(capName(person(v[t])))}</div>`).join('');
+ cells+=`<button class="day ${selected===date?'active':''} ${day===6?'sunday':''}" data-date="${date}" aria-label="${DAYS[day]} ${n} ${MONTHS[month]}, ${Object.values(v).filter(Boolean).length} compiti"><span class="num">${n}</span>${dots?'<span class="edited" title="Turno modificato"></span>':''}<div class="chips">${chips}</div></button>`;}
+ const calendar=`<section class="card calendar-wrap"><div class="calendar-head">${DAYS.map(d=>`<div class="weekday">${d}</div>`).join('')}</div><div class="calendar-grid">${cells}</div></section>`;
+ const validSelected=selected.startsWith(`2027-${String(month+1).padStart(2,'0')}`);if(!validSelected)selected=dates[0];
+ const det=detailHTML(selected);const s=monthStats(month),max=Math.max(...Object.values(s),1);
+ const stats=`<section class="card stats"><h3>Distribuzione del mese</h3>${CODES.map(c=>`<div class="stats-line"><div><span class="person-label">${esc(state.names[c])}</span><div class="meter"><span style="width:${100*s[c]/max}%"></span></div></div><b>${s[c]}</b></div>`).join('')}<p class="muted" style="margin-bottom:0">Numero totale di attività assegnate, incluse le modifiche ai singoli giorni.</p></section>`;
+ const cols=['Data','Cucina','Piatti','Bagno','Lavatrice','Balcone'];const rows=dates.filter(date=>weekday(dateFromIso(date))!==6||Object.values(actual(date)).some(Boolean)).filter(date=>filter==='all'||Object.values(actual(date)).includes(filter)).map(date=>{const d=dateFromIso(date),v=actual(date);return `<tr data-date="${date}"><td><b>${DAYS[weekday(d)]} ${String(d.getUTCDate()).padStart(2,'0')}</b></td>${TASKS.map(([t])=>`<td class="${t}">${v[t]?esc(person(v[t])):'—'}${isEdited(date,t)?'<span class="mod"> *</span>':''}</td>`).join('')}</tr>`}).join('');
+ const agenda=`<section class="card agenda"><div class="agenda-title"><div><h3>Elenco giornaliero · ${MONTHS[month]}</h3><div class="muted">La tabella segue le stesse colonne dei PDF A4.</div></div><select id="filterPerson" class="select" style="width:auto;max-width:210px" aria-label="Filtra per persona"><option value="all">Tutte le persone</option>${CODES.map(c=>`<option value="${c}" ${filter===c?'selected':''}>${esc(state.names[c])}</option>`).join('')}</select></div><div class="table-scroll"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="6">Nessun turno per il filtro selezionato.</td></tr>'}</tbody></table></div><p class="print-hint">* Indica un cambio manuale rispetto alla rotazione generale. Le domeniche senza turni non appaiono nell’elenco.</p></section>`;
+ page(nav+`<div class="layout"><div>${calendar}</div><aside class="rightcol" id="detailArea">${det}${stats}</aside></div>`+agenda);
+}
+function detailHTML(date){const d=dateFromIso(date),wd=weekday(d),a=actual(date),isSomeEdited=Object.keys(state.overrides[date]||{}).length>0;
+ return `<section class="card detail" id="dayDetail"><div class="detail-header"><div><div class="section-overline">Modifica il singolo giorno</div><h3>${DAYS[wd]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}</h3></div><span style="background:#f1f5fb;border-radius:8px;padding:6px 8px;color:var(--blue);font-weight:800;font-size:.77rem">2027</span></div><p class="muted" style="margin-top:0">Cambia il responsabile di ogni attività. Le modifiche rimangono solo su questa data.</p>${TASKS.map(([t,label,css])=>`<div class="task-row ${isEdited(date,t)?'is-edited':''}"><div class="task-name"><span class="bullet bul-${css}"></span>${label}</div><select class="select" aria-label="${label} per ${date}" data-day-task="${t}" data-date="${date}">${options(a[t])}</select></div>`).join('')}<div class="hr"></div><p class="mini-heading">Cedi i tuoi compiti di oggi</p><div class="transfer"><div class="two"><div class="field" style="margin:0"><label for="giveFrom">Da</label><select id="giveFrom" class="select">${options('A',false)}</select></div><div class="field" style="margin:0"><label for="giveTo">A</label><select id="giveTo" class="select">${options('E',false)}</select></div></div><button class="btn primary" data-action="transfer">Trasferisci tutti i suoi compiti</button></div><div class="hr"></div><button class="btn small ${isSomeEdited?'danger':''}" data-action="reset-day" ${isSomeEdited?'':'disabled'}>↺ Ripristina questa giornata</button><p class="muted" style="margin-bottom:0">Per cambiare gli incarichi di tutti i mesi, apri <b>Turnazioni</b>.</p></section>`;
+}
+function renderRules(){const heads='<div class="config-line header"><span>Giorno/turno</span><span>Cucina</span><span>Piatti</span></div>';
+ const abLines=state.rules.ab.map((v,i)=>`<div class="config-line"><span>Settimana ${i+1}</span><select class="select" data-rule="ab-${i}-cook">${options(v.cook,false)}</select><select class="select" data-rule="ab-${i}-dish">${options(v.dish,false)}</select></div>`).join('');
+ const fixedLines=[[1,'Martedì'],[3,'Giovedì'],[4,'Venerdì'],[5,'Sabato']].map(([wd,lab])=>`<div class="config-line"><span>${lab}</span>${wd===3?'<span class="muted">A rotazione ↓</span>':`<select class="select" data-rule="fixed-${wd}-cook">${options(state.rules.fixed[wd].cook,false)}</select>`}${wd===1?'<span class="muted">A rotazione ↓</span>':`<select class="select" data-rule="fixed-${wd}-dish">${options(state.rules.fixed[wd].dish,false)}</select>`}</div>`).join('');
+ const turnRotate=(type,label,desc)=>`<section class="card config-card"><h3>${label}</h3><p>${desc} Il giro riparte ogni quattro settimane, su tutto il 2027.</p><div class="config-rot">${state.rules.redistributed[type].map((c,i)=>`<div class="field"><label>Settimana ${i+1}</label><select class="select" data-rule="redistributed-${type}-${i}">${options(c,false)}</select></div>`).join('')}</div></section>`;
+ const rot=(type,label,desc)=>`<section class="card config-card"><h3>${label}</h3><p>${desc} Il ciclo continua per tutto il 2027, senza ripartire a gennaio o a inizio mese.</p><div class="config-rot">${state.rules[type].map((c,i)=>`<div class="field"><label>Turno ${i+1}</label><select class="select" data-rule="${type}-${i}">${options(c,false)}</select></div>`).join('')}</div></section>`;
+ page(`<div class="narrow">${titleBlock('Turnazioni generali','Cinque persone: i compiti di Chiara sono distribuiti a rotazione. Ogni modifica qui vale per tutto il 2027.')}
+ <div class="hintbox" style="margin-bottom:16px">Lunedì e mercoledì: A e B si alternano di settimana in settimana. Martedì: BENJAMIN cucina e i piatti ruotano tra FRACHESCA, FRANCIA, DULCE e FRANCESCO. Giovedì: BENJAMIN lava i piatti e la cucina ruota tra gli stessi quattro. La continuità parte dal 2 novembre 2026.</div>
+ <div class="config-grid"><section class="card config-card"><h3>Lunedì e mercoledì</h3><p>I due giorni usano lo stesso abbinamento per una settimana intera. Poi si passa al secondo abbinamento.</p>${heads}${abLines}</section><section class="card config-card"><h3>Gli altri giorni</h3><p>Martedì e giovedì hanno una parte a rotazione, personalizzabile nei riquadri successivi.</p>${heads}${fixedLines}</section>
+ ${turnRotate('tueDish','Piatti del martedì','Compito prima di CHIARA. BENJAMIN continua a cucinare.')}
+ ${turnRotate('thuCook','Cucina del giovedì','Compito prima di CHIARA. BENJAMIN continua a lavare i piatti.')}
+ ${rot('bath','Pulizia bagno','Ogni mercoledì e sabato. Cinque persone in rotazione.')}${rot('laundry','Lavatrici','Ogni sabato. Tre persone in rotazione.')}${rot('balcony','Pulizia balcone','Ogni venerdì. Due persone a settimane alterne.')}</div>
+ <div class="btnrow" style="margin-top:20px"><button class="btn primary" data-action="go-calendar">← Torna al calendario</button><button class="btn" data-action="pdf-year">↓ PDF intero anno</button></div></div>`)}
+function renderPeople(){page(`<div class="narrow">${titleBlock('Le persone','Cambia i nomi qui: il nuovo nome comparirà in tutte le date, nelle turnazioni e nei PDF.')}<div class="persons-grid">${CODES.map(c=>`<div class="card person-card"><div class="pcode">${c}</div><label for="name-${c}">Persona ${c}</label><input id="name-${c}" class="input" data-person-name="${c}" maxlength="30" value="${esc(state.names[c])}" autocomplete="off"><p class="muted">Il codice ${c} rimane fisso; il nome può cambiare.</p></div>`).join('')}</div><div class="hintbox" style="margin-top:16px">I nomi vengono salvati quando esci dal campo (o premi Invio). Le assegnazioni già modificate continuano a riferirsi alla stessa persona.</div><div class="btnrow" style="margin-top:20px"><button class="btn primary" data-action="go-calendar">← Vai al calendario</button></div></div>`)}
+function renderData(){const edits=Object.keys(state.overrides).length;page(`<div class="narrow">${titleBlock('PDF e dati','Scarica i calendari A4 a colori e conserva una copia delle modifiche del 2027.')}<div class="data-grid">
+ <section class="card"><h3>Calendario mensile PDF</h3><p>Una pagina A4 orizzontale con le colonne Cucina, Piatti, Bagno, Lavatrice e Balcone. Colori e impaginazione uniformi.</p><div class="field"><label>Mese</label><select id="pdfMonth" class="select">${MONTHS.map((m,i)=>`<option value="${i}" ${month===i?'selected':''}>${m} 2027</option>`).join('')}</select></div><button class="btn primary" data-action="pdf-month">↓ Scarica PDF mese</button></section>
+ <section class="card"><h3>Calendario annuale PDF</h3><p>Dodici pagine A4, una per ogni mese del 2027, con tutti i cambi di turno inseriti nell’app.</p><button class="btn primary" data-action="pdf-year">↓ Scarica PDF 2027 (12 pagine)</button></section>
+ <section class="card"><h3>Backup delle modifiche</h3><p>Salva nomi, turnazioni ed eccezioni in un file JSON. Utile per spostare i dati su un altro telefono o prima di cancellare il browser.</p><button class="btn" data-action="backup">↓ Esporta backup JSON</button></section>
+ <section class="card"><h3>Ripristina un backup</h3><p>Carica un backup precedentemente esportato. Sostituirà le impostazioni presenti su questo dispositivo.</p><label class="btn" for="importFile">↑ Importa backup JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></section>
+ <section class="card"><h3>Ripristina tutte le regole</h3><p>Riporta il calendario alle regole iniziali con cinque persone. Attualmente risultano <b>${edits} giornate</b> con modifiche manuali.</p><button class="btn danger" data-action="reset-all">Ripristina impostazioni iniziali</button></section>
+ <section class="card"><h3>Come funziona la memoria</h3><p>L’app salva automaticamente sul dispositivo usando lo spazio locale del browser, anche senza internet. Non è una sincronizzazione cloud.</p><div class="note">Per condividere le modifiche tra dispositivi, esporta il backup JSON e importalo sull’altro dispositivo. Se cancelli i dati del browser, senza backup i turni personali potrebbero andare persi.</div></section>
+ </div></div>`)}
+function changeRule(path,val){const [kind,a,t]=path.split('-');if(!CODES.includes(val))return;
+ if(kind==='ab')state.rules.ab[+a][t]=val;
+ else if(kind==='fixed')state.rules.fixed[+a][t]=val;
+ else if(kind==='redistributed'&&['tueDish','thuCook'].includes(a)&&Number.isInteger(+t)&&+t>=0&&+t<4)state.rules.redistributed[a][+t]=val;
+ else if(['bath','laundry','balcony'].includes(kind))state.rules[kind][+a]=val;
+ else return;save();notify('Turnazione aggiornata per tutto il 2027');}
+function changeTask(date,task,val){if(!TASKS.some(([t])=>t===task)||!(CODES.includes(val)||val===''))return;const base=baseline(date)[task];if(!state.overrides[date])state.overrides[date]={};if(val===base)delete state.overrides[date][task];else state.overrides[date][task]=val;if(!Object.keys(state.overrides[date]).length)delete state.overrides[date];save();renderCalendar();notify('Modifica salvata per il '+date.slice(8,10)+'/'+date.slice(5,7));}
+function transferDay(){const from=$('#giveFrom')?.value,to=$('#giveTo')?.value;if(!from||!to||from===to){notify('Scegli due persone diverse');return}const a=actual(selected);let num=0;for(const [t] of TASKS)if(a[t]===from){if(!state.overrides[selected])state.overrides[selected]={};state.overrides[selected][t]=to;num++}if(!num){notify(person(from)+' non ha turni in questa giornata');return}save();renderCalendar();notify(`${num} compit${num===1?'o':'i'} trasferit${num===1?'o':'i'} a ${person(to)}`);}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+function backup(){const obj={...state,exportedAt:new Date().toISOString()};download(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),'Turni_di_Casa_2027_backup.json');notify('Backup JSON scaricato')}
+async function importBackup(file){if(!file)return;try{if(file.size>2000000)throw new Error('File troppo grande');const read=JSON.parse(await file.text());if(read.year!==2027||!read.names||!read.rules||!read.overrides)throw new Error('Backup non valido per il 2027');const old=read.version!==2;const warning=old?'Il backup appartiene alla vecchia versione con Chiara: i suoi turni saranno redistribuiti.':'Importare il backup e sostituire tutte le modifiche attuali?';if(!confirm(warning+'\nLe modifiche attuali verranno sostituite.'))return;state=validated(read);save();render();notify(old?'Backup convertito a cinque persone':'Backup ripristinato correttamente')}catch(e){notify('Impossibile importare: '+e.message)}}
+// PDF offline: ogni pagina è disegnata su un canvas ad alta risoluzione e inserita come JPEG in un PDF A4.
+// Nessun server, libreria esterna o connessione necessaria.
+const PDF_W=841.89,PDF_H=595.28;
+function drawPage(m){const c=document.createElement('canvas'),ratio=2.5;c.width=Math.round(PDF_W*ratio);c.height=Math.round(PDF_H*ratio);const g=c.getContext('2d');g.setTransform(ratio,0,0,ratio,0,0);g.fillStyle='#ffffff';g.fillRect(0,0,PDF_W,PDF_H);
+ const C={navy:'#17324a',blue:'#002d62',red:'#ce1126',muted:'#607287',line:'#d6dee7',soft:'#f5f8fb',purple:'#eee9fc',orange:'#fff0d8',green:'#e2f4ea'};
+ const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+ const text=(s,x,y,font,color,align)=>{g.fillStyle=color;g.font=font;g.textAlign=align||'left';g.textBaseline='middle';g.fillText(String(s),x,y)};
+ rect(27,23,29,29,C.blue);rect(27,23,14.5,14.5,C.red);rect(41.5,37.5,14.5,14.5,C.red);rect(39.5,23,4.5,29,'#fff');rect(27,35.2,29,4.5,'#fff');
+ text('TURNI DI CASA',69,34,'bold 20px Arial, sans-serif',C.blue);text(`${MONTHS[m].toUpperCase()} 2027`,69,58,'bold 16px Arial, sans-serif',C.navy);
+ text('Lunedi - sabato  |  5 persone  |  5 attivita',27,81,'10.4px Arial, sans-serif',C.muted);
+ rect(PDF_W-127,27,100,27,'#eef4fb');text('CALENDARIO 2027',PDF_W-77,40.5,'bold 9.5px Arial, sans-serif',C.blue,'center');rect(27,91,PDF_W-54,2.5,C.red);
+ const xs=[27,106,247,388,529,670,815],h=23,start=108,head=['Data','Cucina','Piatti','Bagno','Lavatrice','Balcone'];const widths=xs.slice(1).map((x,i)=>x-xs[i]);
+ xs.slice(0,-1).forEach((x,i)=>rect(x,start,widths[i],h,C.blue));head.forEach((label,i)=>text(label,i===0?xs[i]+9:(xs[i]+xs[i+1])/2,start+h/2,'bold 10.1px Arial, sans-serif','#fff',i===0?'left':'center'));
+ const dates=monthDays(m).filter(date=>weekday(dateFromIso(date))!==6||Object.values(actual(date)).some(Boolean)),rh=Math.min(15.6,(414)/Math.max(1,dates.length)),y0=start+h;
+ const clip=(s,maxWidth)=>{if(g.measureText(s).width<=maxWidth)return s;while(s.length>1&&g.measureText(s+'…').width>maxWidth)s=s.slice(0,-1);return s+'…'};
+ dates.forEach((date,ix)=>{const y=y0+ix*rh,dt=dateFromIso(date),wd=weekday(dt),v=actual(date);rect(27,y,788,rh,ix%2===0?'#fff':C.soft);
+ if(wd===5)rect(xs[0],y,widths[0],rh,'#e4f0f8');
+ if(v.bath)rect(xs[3],y,widths[3],rh,C.purple);if(v.laundry)rect(xs[4],y,widths[4],rh,C.orange);if(v.balcony)rect(xs[5],y,widths[5],rh,C.green);
+ text(`${DAYS[wd]} ${String(dt.getUTCDate()).padStart(2,'0')}`,xs[0]+9,y+rh/2,wd===5?'bold 9.5px Arial, sans-serif':'9.5px Arial, sans-serif',C.navy);
+ for(let j=0;j<5;j++){const t=TASKS[j][0],x1=xs[j+1],x2=xs[j+2],n=v[t]?person(v[t]):'—',changed=isEdited(date,t);g.font=(changed?'bold ':'')+'9.7px Arial, sans-serif';const label=clip(n,x2-x1-23);text(label,(x1+x2)/2,y+rh/2,(changed?'bold ':'')+'9.7px Arial, sans-serif',changed?C.red:C.navy,'center');if(changed)text('*',x2-9,y+rh/2,'bold 11px Arial, sans-serif',C.red,'center')}
+ rect(27,y+rh-.48,788,.48,C.line)});
+ for(const x of xs)rect(x-.28,start,.56,h+dates.length*rh,C.line);
+ const end=y0+dates.length*rh;rect(27,end,788,.6,C.line);
+ const legendY=Math.max(end+14,560);text('Colori: bagno  |  lavatrice  |  balcone',27,legendY,'9.3px Arial, sans-serif',C.muted);text('* = modifica manuale rispetto alla turnazione',PDF_W-27,legendY,'9.3px Arial, sans-serif',C.red,'right');
+ rect(27,PDF_H-18,788,.75,C.line);text('TURNI DI CASA   •   Nessun rifiuto   •   PDF A4 orizzontale',27,PDF_H-10.5,'8px Arial, sans-serif',C.muted);text(`${MONTHS[m]} 2027`,PDF_W-27,PDF_H-10.5,'bold 8px Arial, sans-serif',C.blue,'right');
+ const data=c.toDataURL('image/jpeg',.94).split(',')[1],binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);return {w:c.width,h:c.height,bytes};}
+function pdfMake(pages){const enc=new TextEncoder(),chunks=[],offsets=[0];let pos=0;const push=(b)=>{const bytes=typeof b==='string'?enc.encode(b):b;chunks.push(bytes);pos+=bytes.length};const obj=(id,body)=>{offsets[id]=pos;push(`${id} 0 obj\n`);if(Array.isArray(body)){for(const piece of body)push(piece)}else push(body);push('\nendobj\n')};
+ const nums=pages.map((_,i)=>3+i*3);push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${pages.length} /Kids [${nums.map(n=>n+' 0 R').join(' ')}] >>`);
+ pages.forEach((p,i)=>{const n=3+i*3;obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PDF_W} ${PDF_H}] /Resources << /XObject << /Im${i} ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`);
+ obj(n+1,[`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`,p.bytes,'\nendstream']);const stream=`q\n${PDF_W} 0 0 ${PDF_H} 0 0 cm\n/Im${i} Do\nQ\n`;obj(n+2,`<< /Length ${enc.encode(stream).length} >>\nstream\n${stream}endstream`)});
+ const xref=pos;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let i=1;i<offsets.length;i++)push(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function exportPdf(all){const btns=document.querySelectorAll('[data-action^="pdf-"]');btns.forEach(b=>b.disabled=true);notify(all?'Preparo le 12 pagine A4…':'Preparo il PDF A4…');try{
+ await new Promise(r=>setTimeout(r,25));const requested=all?Array.from({length:12},(_,i)=>i):[Number($('#pdfMonth')?.value??month)],pages=[];
+ for(const m of requested){pages.push(drawPage(m));await new Promise(r=>setTimeout(r,0))}const pdf=pdfMake(pages);download(pdf,all?'Turni_di_Casa_2027_Anno_Completo.pdf':`Turni_di_Casa_2027_${String(requested[0]+1).padStart(2,'0')}_${MONTHS[requested[0]]}.pdf`);notify(all?'PDF annuale scaricato (12 pagine)':'PDF mensile scaricato')
+ }catch(e){console.error(e);notify('Errore nel PDF: '+e.message)}finally{btns.forEach(b=>b.disabled=false)}}
+// Eventi delegati: funzionano anche quando i pannelli vengono aggiornati.
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-tab]');if(tab){view=tab.dataset.tab;render();scrollTo({top:0,behavior:'smooth'});return}
+ const row=e.target.closest('tr[data-date]');if(row){selected=row.dataset.date;month=+selected.slice(5,7)-1;view='calendar';render();if(matchMedia('(max-width:840px)').matches)$('#detailArea')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const day=e.target.closest('button[data-date]');if(day){selected=day.dataset.date;renderCalendar();if(matchMedia('(max-width:840px)').matches)$('#detailArea')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const cmd=e.target.closest('[data-action]')?.dataset.action;if(!cmd)return;
+ if(cmd==='prev'||cmd==='next'){month=Math.max(0,Math.min(11,month+(cmd==='prev'?-1:1)));selected=iso(utc(YEAR,month,1));saveMonth();render();return}
+ if(cmd==='go-data'||cmd==='go-calendar'){view=cmd==='go-data'?'data':'calendar';render();scrollTo({top:0,behavior:'smooth'});return}
+ if(cmd==='transfer'){transferDay();return}
+ if(cmd==='reset-day'){if(!state.overrides[selected])return;delete state.overrides[selected];save();renderCalendar();notify('Turni originali ripristinati');return}
+ if(cmd==='pdf-month'||cmd==='pdf-year'){exportPdf(cmd==='pdf-year');return}
+ if(cmd==='backup'){backup();return}
+ if(cmd==='reset-all'){if(!confirm('Vuoi eliminare TUTTE le modifiche di nomi, regole e giorni del 2027? Prima puoi esportare un backup.'))return;state=defaults();save();render();notify('Impostazioni iniziali ripristinate')}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='monthSelect'){month=+t.value;selected=iso(utc(YEAR,month,1));saveMonth();renderCalendar();return}
+ if(t.id==='filterPerson'){filter=t.value;renderCalendar();return}
+ if(t.dataset.dayTask){changeTask(t.dataset.date,t.dataset.dayTask,t.value);return}
+ if(t.dataset.rule){changeRule(t.dataset.rule,t.value);return}
+ if(t.dataset.personName){state.names[t.dataset.personName]=cleanName(t.value);save();renderPeople();notify('Nome aggiornato in tutti i calendari');return}
+ if(t.id==='importFile'){importBackup(t.files?.[0]);t.value=''}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-person-name]'))e.target.blur()});
+if(!localAvailable)$('#saveIndicator').textContent='Salvataggio non disponibile: usa backup JSON';
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+if(migrated)notify('Aggiornamento: turni di Chiara ridistribuiti; altri dati conservati');
+})();
+</script>
+<script>
+(() => {
+  const button = document.getElementById('installAppButton');
+  const dialog = document.getElementById('installGuide');
+  const instructions = document.getElementById('installInstructions');
+  let deferredInstall = null;
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const platform = () => /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'ios' : /android/i.test(navigator.userAgent) ? 'android' : 'other';
+  function refreshButton(){button.hidden = standalone();}
+  function guide(){
+    if(location.protocol === 'file:'){
+      instructions.innerHTML='<p><strong>Stai aprendo un file HTML scaricato.</strong> Per installare l’app su iPhone e Android, occorre prima pubblicare questa cartella su un sito HTTPS. Poi apri il link pubblico sul telefono.</p><p>Non è necessario usare Netlify: va bene qualsiasi hosting statico HTTPS.</p>';
+    } else if(platform() === 'ios'){
+      instructions.innerHTML='<p><strong>Su iPhone:</strong></p><ol><li>Apri questo indirizzo in <strong>Safari</strong>.</li><li>Premi <strong>Condividi</strong> (quadrato con freccia).</li><li>Scegli <strong>Aggiungi alla schermata Home</strong>.</li><li>Attiva <strong>Apri come app</strong> (se mostrato), poi <strong>Aggiungi</strong>.</li></ol>';
+    } else if(platform() === 'android'){
+      instructions.innerHTML='<p><strong>Su Android:</strong></p><ol><li>Apri questa pagina in <strong>Chrome</strong>.</li><li>Apri il menu <strong>⋮</strong> in alto.</li><li>Premi <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</li><li>Conferma per trovare l’icona tra le app.</li></ol>';
+    } else {
+      instructions.innerHTML='<p>Apri questa pagina su Android o iPhone con un indirizzo HTTPS e usa il comando di installazione del browser. Su computer puoi usare il menu del browser.</p>';
+    }
+    if(typeof dialog.showModal === 'function')dialog.showModal(); else alert(instructions.textContent);
+  }
+  window.addEventListener('beforeinstallprompt', event => {event.preventDefault(); deferredInstall=event;});
+  window.addEventListener('appinstalled', () => {deferredInstall=null; refreshButton();});
+  button.addEventListener('click', async () => {
+    if(deferredInstall){
+      const prompt=deferredInstall; deferredInstall=null;
+      try{await prompt.prompt(); await prompt.userChoice;}catch(err){guide();}
+    }else guide();
+  });
+  document.getElementById('closeInstallGuide').addEventListener('click',()=>dialog.close());
+  document.getElementById('installGuideOk').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  refreshButton();
+})();
+</script>
+</body>
+</html>
