@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Turni di Casa 2027",
   "short_name": "Turni Casa",
-  "description": "Calendario domestico 2027 per cinque persone: turni modificabili e PDF A4. Cucina, piatti, bagni, lavatrici e balcone; nessun rifiuto.",
+  "description": "Turni di Casa 2027 Build V1.0.0.2: gestione persone A-Z, turnazioni modificabili, PDF A4 e gestione rifiuti in preparazione.",
   "lang": "it-IT",
   "start_url": "./index.html",
   "scope": "./",

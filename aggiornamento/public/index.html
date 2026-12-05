@@ -33,17 +33,18 @@
 <body>
 <div class="shell">
   <header class="top">
-    <div class="brand"><div class="flag" aria-hidden="true"></div><div><div class="eyebrow">Organizzazione domestica</div><h1>Turni di Casa <span style="color:var(--red)">2027</span></h1></div></div>
+    <div class="brand"><img src="icon-192.png" width="48" height="48" alt="Icona Turni di Casa" style="width:48px;height:48px;object-fit:cover;border-radius:12px;box-shadow:0 3px 15px #112c4a19;flex-shrink:0"><div><div class="eyebrow">Organizzazione domestica · Build V1.0.0.2</div><h1>Turni di Casa <span style="color:var(--red)">2027</span></h1></div></div>
     <div class="top-right"><button class="btn small install-trigger" id="installAppButton" type="button">📲 <span class="icon-word">Installa app</span></button><div class="saved-indicator small-text" id="saveIndicator">Salvataggio locale attivo</div><button class="btn small" data-action="go-data">⚙ <span>Backup e dati</span></button></div>
   </header>
   <nav class="tabs" aria-label="Sezioni applicazione">
     <button class="tab active" data-tab="calendar">Calendario</button>
     <button class="tab" data-tab="rules">Turnazioni</button>
     <button class="tab" data-tab="people">Persone</button>
+    <button class="tab" data-tab="waste">Rifiuti</button>
     <button class="tab" data-tab="data">PDF e dati</button>
   </nav>
   <main id="view" aria-live="polite"></main>
-  <footer class="footer">Turni di Casa · 2027 · I tuoi dati restano salvati in questo browser. Nessun rifiuto nel calendario.</footer>
+  <footer class="footer">Turni di Casa · Build V1.0.0.2 · Salvataggio locale · Rifiuti in preparazione</footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="installGuide" class="install-dialog" aria-labelledby="installTitle">
@@ -56,13 +57,13 @@
 (()=>{'use strict';
 // La chiave storage resta invariata: gli aggiornamenti non cancellano i dati gia' salvati.
 const YEAR=2027,KEY='turni-di-casa-v1-2027';
-const CODES=['A','B','C','E','F']; // D/Chiara eliminata; mantenuti i codici precedenti per i backup
+let CODES=['A','B','C','E','F']; // Elenco attivo, ora personalizzabile da A a Z
 const MONTHS=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 const DAYS=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
 const TASKS=[['cook','Cucina','cook'],['dish','Piatti','dish'],['bath','Bagno','bath'],['laundry','Lavatrice','laundry'],['balcony','Balcone','balcony']];
 // I due compiti settimanali liberati da Chiara ruotano equamente tra A, B, E, F.
 // Benjamin conserva cucina il martedi' e piatti il giovedi'; e' gia' impegnato entrambi i giorni.
-const defaults=()=>({version:2,year:YEAR,names:{A:'FRACHESCA',B:'FRANCIA',C:'BENJAMIN',E:'DULCE',F:'FRANCESCO'},rules:{ab:[{cook:'A',dish:'B'},{cook:'B',dish:'A'}],fixed:{1:{cook:'C',dish:'A'},3:{cook:'E',dish:'C'},4:{cook:'E',dish:'F'},5:{cook:'F',dish:'E'}},redistributed:{tueDish:['A','B','E','F'],thuCook:['E','F','A','B']},bath:['A','B','C','E','F'],laundry:['A','B','C'],balcony:['A','C']},overrides:{}});
+const defaults=()=>({version:3,build:'1.0.0.2',codes:['A','B','C','E','F'],year:YEAR,names:{A:'FRACHESCA',B:'FRANCIA',C:'BENJAMIN',E:'DULCE',F:'FRANCESCO'},rules:{ab:[{cook:'A',dish:'B'},{cook:'B',dish:'A'}],fixed:{1:{cook:'C',dish:'A'},3:{cook:'E',dish:'C'},4:{cook:'E',dish:'F'},5:{cook:'F',dish:'E'}},redistributed:{tueDish:['A','B','E','F'],thuCook:['E','F','A','B']},bath:['A','B','C','E','F'],laundry:['A','B','C'],balcony:['A','C']},overrides:{}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
 const utc=(y,m,d)=>new Date(Date.UTC(y,m,d));
@@ -73,45 +74,53 @@ const weekNo=d=>Math.floor(dayDiff(d,utc(2026,10,2))/7);
 const cleanName=s=>String(s??'').replace(/[\r\n\t]/g,' ').trim().slice(0,30)||'Senza nome';
 function validated(input){
  const x=defaults();if(!input||input.year!==YEAR)return x;
- if(input.names&&typeof input.names==='object')for(const c of CODES)if(typeof input.names[c]==='string')x.names[c]=cleanName(input.names[c]);
+ const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ const rawCodes=Array.isArray(input.codes)&&input.codes.length?input.codes:x.codes;
+ const active=[...new Set(rawCodes.filter(c=>AZ.includes(c)))].slice(0,26);
+ x.codes=active.length?active:x.codes;
+ CODES=[...x.codes];
+ x.names={};for(const c of CODES)x.names[c]=cleanName(input.names?.[c]??(defaults().names[c]||`PERSONA ${c}`));
  const valid=c=>CODES.includes(c),r=input.rules||{};
- if(Array.isArray(r.ab)&&r.ab.length===2)for(let k=0;k<2;k++)for(const t of ['cook','dish'])if(valid(r.ab[k]?.[t]))x.rules.ab[k][t]=r.ab[k][t];
- // Conserva tutte le regole personalizzate che non appartengono ai due incarichi redistribuiti.
- for(const [wd,t] of [[1,'cook'],[3,'dish'],[4,'cook'],[4,'dish'],[5,'cook'],[5,'dish']])if(valid(r.fixed?.[wd]?.[t]))x.rules.fixed[wd][t]=r.fixed[wd][t];
+ // Si preservano le regole gia' personalizzate; se un codice non e' valido, si usa uno attivo.
+ const fallback=c=>valid(c)?c:CODES[0];
+ const base=defaults().rules;
+ for(let k=0;k<2;k++)for(const t of ['cook','dish'])x.rules.ab[k][t]=fallback(r.ab?.[k]?.[t]??base.ab[k][t]);
+ for(const wd of [1,3,4,5])for(const t of ['cook','dish'])x.rules.fixed[wd][t]=fallback(r.fixed?.[wd]?.[t]??base.fixed[wd][t]);
  for(const kind of ['tueDish','thuCook']){
   const arr=r.redistributed?.[kind];
-  if(Array.isArray(arr)&&arr.length===4)arr.forEach((v,i)=>{if(valid(v))x.rules.redistributed[kind][i]=v});
+  x.rules.redistributed[kind]=(Array.isArray(arr)&&arr.length?arr:base.redistributed[kind]).map(fallback);
  }
- // Vecchie regole fissate manualmente su martedi'/giovedi' vengono rispettate su tutte le settimane.
+ // Converti eventuali personalizzazioni della prima versione a cinque persone.
  if(!r.redistributed){
-  if(valid(r.fixed?.[1]?.dish))x.rules.redistributed.tueDish.fill(r.fixed[1].dish);
-  if(valid(r.fixed?.[3]?.cook))x.rules.redistributed.thuCook.fill(r.fixed[3].cook);
+  if(valid(r.fixed?.[1]?.dish))x.rules.redistributed.tueDish=[r.fixed[1].dish];
+  if(valid(r.fixed?.[3]?.cook))x.rules.redistributed.thuCook=[r.fixed[3].cook];
  }
- // I bagni passano da quattro a cinque persone, conservando prima possibile l'ordine preesistente.
- if(Array.isArray(r.bath)&&r.bath.length===5){
-  r.bath.forEach((v,i)=>{if(valid(v))x.rules.bath[i]=v});
- }else if(Array.isArray(r.bath)&&r.bath.length===4){
-  const prev=[...new Set(r.bath.filter(valid))];
-  x.rules.bath=[...prev,...CODES.filter(c=>!prev.includes(c))].slice(0,5);
+ for(const kind of ['bath','laundry','balcony']){
+  const arr=r[kind];
+  if(Array.isArray(arr)&&arr.length)x.rules[kind]=arr.filter(valid);
+  else x.rules[kind]=base[kind].filter(valid);
+  if(!x.rules[kind].length)x.rules[kind]=[CODES[0]];
  }
- for(const type of ['laundry','balcony'])if(Array.isArray(r[type])&&r[type].length===x.rules[type].length)r[type].forEach((v,i)=>{if(valid(v))x.rules[type][i]=v});
+ // Migrazione da sei persone: CHIARA non deve tornare nemmeno nei vecchi override.
+ if(Array.isArray(r.bath)&&r.bath.length===4&&!Array.isArray(input.codes)){
+  const ordered=[...new Set(r.bath.filter(valid))];x.rules.bath=[...ordered,...CODES.filter(c=>!ordered.includes(c))];
+ }
  if(input.overrides&&typeof input.overrides==='object')for(const [date,entry] of Object.entries(input.overrides)){
   if(!/^2027-\d\d-\d\d$/.test(date)||!entry||typeof entry!=='object')continue;
   const d=dateFromIso(date);if(iso(d)!==date)continue;
   const obj={};for(const [t] of TASKS)if(Object.prototype.hasOwnProperty.call(entry,t)&&(valid(entry[t])||entry[t]===''))obj[t]=entry[t];
-  // Gli override per D non sono piu' validi: torna la nuova rotazione per quel turno.
   if(Object.keys(obj).length)x.overrides[date]=obj;
  }
- return x;
+ x.version=3;x.build='1.0.0.2';return x;
 }
 let state;let localAvailable=true;let migrated=false;
 try{
  const raw=localStorage.getItem(KEY);
  if(raw){
   const prior=JSON.parse(raw);state=validated(prior);
-  if(prior.version!==2){
+  if(prior.version!==3){
    // Conserva una copia recuperabile prima di applicare la migrazione a cinque persone.
-   localStorage.setItem(KEY+'-backup-6-persone',raw);
+   localStorage.setItem(KEY+'-backup-prima-build-1.0.0.2',raw);
    localStorage.setItem(KEY,JSON.stringify(state));
    migrated=true;
   }
@@ -124,14 +133,14 @@ const $=s=>document.querySelector(s);
 function notify(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localAvailable=true;$('#saveIndicator').textContent='Modifiche salvate sul dispositivo'}catch(e){localAvailable=false;$('#saveIndicator').textContent='Attenzione: salvataggio non disponibile';notify('Salvataggio non disponibile: usa Esporta backup JSON')}}
 function saveMonth(){try{localStorage.setItem(KEY+'-month',String(month))}catch(e){}}
-function person(c){return c?state.names[c]:'—'}
+function person(c){return c?(state.names[c]||`Persona ${c}`):'—'}
 function options(current,allowEmpty=true){return `${allowEmpty?'<option value="">— Nessuno —</option>':''}`+CODES.map(c=>`<option value="${c}" ${current===c?'selected':''}>${esc(state.names[c])} (${c})</option>`).join('')}
 function baseline(date){const d=typeof date==='string'?dateFromIso(date):date,wd=weekday(d),w=weekNo(d),result={cook:'',dish:'',bath:'',laundry:'',balcony:''};if(wd===6)return result;
  if(wd===0||wd===2){const pair=state.rules.ab[((w%2)+2)%2];result.cook=pair.cook;result.dish=pair.dish}
  else{result.cook=state.rules.fixed[wd].cook;result.dish=state.rules.fixed[wd].dish}
  // I turni che prima spettavano a Chiara vengono distribuiti ogni quattro settimane.
- if(wd===1)result.dish=state.rules.redistributed.tueDish[((w%4)+4)%4];
- if(wd===3)result.cook=state.rules.redistributed.thuCook[((w%4)+4)%4];
+ if(wd===1)result.dish=state.rules.redistributed.tueDish[((w%state.rules.redistributed.tueDish.length)+state.rules.redistributed.tueDish.length)%state.rules.redistributed.tueDish.length];
+ if(wd===3)result.cook=state.rules.redistributed.thuCook[((w%state.rules.redistributed.thuCook.length)+state.rules.redistributed.thuCook.length)%state.rules.redistributed.thuCook.length];
  if(wd===2||wd===5)result.bath=state.rules.bath[((w*2+(wd===5?1:0))%state.rules.bath.length+state.rules.bath.length)%state.rules.bath.length];
  if(wd===5)result.laundry=state.rules.laundry[((w%state.rules.laundry.length)+state.rules.laundry.length)%state.rules.laundry.length];
  if(wd===4)result.balcony=state.rules.balcony[((w%state.rules.balcony.length)+state.rules.balcony.length)%state.rules.balcony.length];
@@ -141,13 +150,13 @@ function actual(date){return {...baseline(date),...(state.overrides[date]||{})}}
 function isEdited(date,t){return Object.prototype.hasOwnProperty.call(state.overrides[date]||{},t)}
 function monthDays(m){const count=new Date(Date.UTC(YEAR,m+1,0)).getUTCDate();return Array.from({length:count},(_,i)=>iso(utc(YEAR,m,i+1)))}
 function capName(s){return s.length>13?s.slice(0,12)+'…':s}
-function monthStats(m){const s=Object.fromEntries(CODES.map(c=>[c,0]));for(const day of monthDays(m))for(const val of Object.values(actual(day)))if(val)s[val]++;return s}
+function monthStats(m){const s=Object.fromEntries(CODES.map(c=>[c,0]));for(const day of monthDays(m))for(const val of Object.values(actual(day)))if(val&&Object.prototype.hasOwnProperty.call(s,val))s[val]++;return s}
 function page(tpl){$('#view').innerHTML=tpl;document.querySelectorAll('[data-tab]').forEach(n=>n.classList.toggle('active',n.dataset.tab===view))}
 function titleBlock(title,sub){return `<div class="titleblock"><h2>${title}</h2><p>${sub}</p></div>`}
-function render(){if(view==='calendar')renderCalendar();else if(view==='rules')renderRules();else if(view==='people')renderPeople();else renderData()}
+function render(){if(view==='calendar')renderCalendar();else if(view==='rules')renderRules();else if(view==='people')renderPeople();else if(view==='waste')renderWaste();else renderData()}
 function renderCalendar(){
  const dates=monthDays(month),fst=weekday(dateFromIso(dates[0])),weeks=Math.ceil((fst+dates.length)/7);
- const nav=`<div class="hero"><div><div class="section-overline">Calendario annuale · 2027</div><h2>${MONTHS[month]} 2027</h2><p>5 persone · 5 attività · dal lunedì al sabato</p></div><div class="hero-actions"><div class="month-nav"><button aria-label="Mese precedente" class="btn square" data-action="prev" ${month===0?'disabled':''}>‹</button><select aria-label="Seleziona il mese" class="select" id="monthSelect">${MONTHS.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m}</option>`).join('')}</select><button aria-label="Mese successivo" class="btn square" data-action="next" ${month===11?'disabled':''}>›</button></div><button class="btn primary" data-action="pdf-month">↓ PDF A4</button></div></div>`;
+ const nav=`<div class="hero"><div><div class="section-overline">Calendario annuale · 2027</div><h2>${MONTHS[month]} 2027</h2><p>${CODES.length} persone · 5 attività · dal lunedì al sabato</p></div><div class="hero-actions"><div class="month-nav"><button aria-label="Mese precedente" class="btn square" data-action="prev" ${month===0?'disabled':''}>‹</button><select aria-label="Seleziona il mese" class="select" id="monthSelect">${MONTHS.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m}</option>`).join('')}</select><button aria-label="Mese successivo" class="btn square" data-action="next" ${month===11?'disabled':''}>›</button></div><button class="btn primary" data-action="pdf-month">↓ PDF A4</button></div></div>`;
  let cells='';for(let i=0;i<weeks*7;i++){const n=i-fst+1;if(n<1||n>dates.length){cells+='<div class="day empty" aria-hidden="true"></div>';continue}const date=dates[n-1],v=actual(date),day=weekday(dateFromIso(date)),dots=isEdited(date,'cook')||Object.keys(state.overrides[date]||{}).length>0;
  const chips=TASKS.filter(([t])=>v[t]).map(([t,label,css])=>`<div class="chip ${css}"><span class="label-prefix">${esc(label)} · </span>${esc(capName(person(v[t])))}</div>`).join('');
  cells+=`<button class="day ${selected===date?'active':''} ${day===6?'sunday':''}" data-date="${date}" aria-label="${DAYS[day]} ${n} ${MONTHS[month]}, ${Object.values(v).filter(Boolean).length} compiti"><span class="num">${n}</span>${dots?'<span class="edited" title="Turno modificato"></span>':''}<div class="chips">${chips}</div></button>`;}
@@ -160,40 +169,90 @@ function renderCalendar(){
  page(nav+`<div class="layout"><div>${calendar}</div><aside class="rightcol" id="detailArea">${det}${stats}</aside></div>`+agenda);
 }
 function detailHTML(date){const d=dateFromIso(date),wd=weekday(d),a=actual(date),isSomeEdited=Object.keys(state.overrides[date]||{}).length>0;
- return `<section class="card detail" id="dayDetail"><div class="detail-header"><div><div class="section-overline">Modifica il singolo giorno</div><h3>${DAYS[wd]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}</h3></div><span style="background:#f1f5fb;border-radius:8px;padding:6px 8px;color:var(--blue);font-weight:800;font-size:.77rem">2027</span></div><p class="muted" style="margin-top:0">Cambia il responsabile di ogni attività. Le modifiche rimangono solo su questa data.</p>${TASKS.map(([t,label,css])=>`<div class="task-row ${isEdited(date,t)?'is-edited':''}"><div class="task-name"><span class="bullet bul-${css}"></span>${label}</div><select class="select" aria-label="${label} per ${date}" data-day-task="${t}" data-date="${date}">${options(a[t])}</select></div>`).join('')}<div class="hr"></div><p class="mini-heading">Cedi i tuoi compiti di oggi</p><div class="transfer"><div class="two"><div class="field" style="margin:0"><label for="giveFrom">Da</label><select id="giveFrom" class="select">${options('A',false)}</select></div><div class="field" style="margin:0"><label for="giveTo">A</label><select id="giveTo" class="select">${options('E',false)}</select></div></div><button class="btn primary" data-action="transfer">Trasferisci tutti i suoi compiti</button></div><div class="hr"></div><button class="btn small ${isSomeEdited?'danger':''}" data-action="reset-day" ${isSomeEdited?'':'disabled'}>↺ Ripristina questa giornata</button><p class="muted" style="margin-bottom:0">Per cambiare gli incarichi di tutti i mesi, apri <b>Turnazioni</b>.</p></section>`;
+ return `<section class="card detail" id="dayDetail"><div class="detail-header"><div><div class="section-overline">Modifica il singolo giorno</div><h3>${DAYS[wd]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}</h3></div><span style="background:#f1f5fb;border-radius:8px;padding:6px 8px;color:var(--blue);font-weight:800;font-size:.77rem">2027</span></div><p class="muted" style="margin-top:0">Cambia il responsabile di ogni attività. Le modifiche rimangono solo su questa data.</p>${TASKS.map(([t,label,css])=>`<div class="task-row ${isEdited(date,t)?'is-edited':''}"><div class="task-name"><span class="bullet bul-${css}"></span>${label}</div><select class="select" aria-label="${label} per ${date}" data-day-task="${t}" data-date="${date}">${options(a[t])}</select></div>`).join('')}<div class="hr"></div><p class="mini-heading">Cedi i tuoi compiti di oggi</p><div class="transfer"><div class="two"><div class="field" style="margin:0"><label for="giveFrom">Da</label><select id="giveFrom" class="select">${options(CODES[0],false)}</select></div><div class="field" style="margin:0"><label for="giveTo">A</label><select id="giveTo" class="select">${options(CODES[1]||CODES[0],false)}</select></div></div><button class="btn primary" data-action="transfer">Trasferisci tutti i suoi compiti</button></div><div class="hr"></div><button class="btn small ${isSomeEdited?'danger':''}" data-action="reset-day" ${isSomeEdited?'':'disabled'}>↺ Ripristina questa giornata</button><p class="muted" style="margin-bottom:0">Per cambiare gli incarichi di tutti i mesi, apri <b>Turnazioni</b>.</p></section>`;
 }
 function renderRules(){const heads='<div class="config-line header"><span>Giorno/turno</span><span>Cucina</span><span>Piatti</span></div>';
  const abLines=state.rules.ab.map((v,i)=>`<div class="config-line"><span>Settimana ${i+1}</span><select class="select" data-rule="ab-${i}-cook">${options(v.cook,false)}</select><select class="select" data-rule="ab-${i}-dish">${options(v.dish,false)}</select></div>`).join('');
  const fixedLines=[[1,'Martedì'],[3,'Giovedì'],[4,'Venerdì'],[5,'Sabato']].map(([wd,lab])=>`<div class="config-line"><span>${lab}</span>${wd===3?'<span class="muted">A rotazione ↓</span>':`<select class="select" data-rule="fixed-${wd}-cook">${options(state.rules.fixed[wd].cook,false)}</select>`}${wd===1?'<span class="muted">A rotazione ↓</span>':`<select class="select" data-rule="fixed-${wd}-dish">${options(state.rules.fixed[wd].dish,false)}</select>`}</div>`).join('');
- const turnRotate=(type,label,desc)=>`<section class="card config-card"><h3>${label}</h3><p>${desc} Il giro riparte ogni quattro settimane, su tutto il 2027.</p><div class="config-rot">${state.rules.redistributed[type].map((c,i)=>`<div class="field"><label>Settimana ${i+1}</label><select class="select" data-rule="redistributed-${type}-${i}">${options(c,false)}</select></div>`).join('')}</div></section>`;
+ const turnRotate=(type,label,desc)=>`<section class="card config-card"><h3>${label}</h3><p>${desc} Il ciclo riparte dopo ${state.rules.redistributed[type].length} settimane e continua per tutto il 2027.</p><div class="config-rot">${state.rules.redistributed[type].map((c,i)=>`<div class="field"><label>Settimana ${i+1}</label><select class="select" data-rule="redistributed-${type}-${i}">${options(c,false)}</select></div>`).join('')}</div></section>`;
  const rot=(type,label,desc)=>`<section class="card config-card"><h3>${label}</h3><p>${desc} Il ciclo continua per tutto il 2027, senza ripartire a gennaio o a inizio mese.</p><div class="config-rot">${state.rules[type].map((c,i)=>`<div class="field"><label>Turno ${i+1}</label><select class="select" data-rule="${type}-${i}">${options(c,false)}</select></div>`).join('')}</div></section>`;
- page(`<div class="narrow">${titleBlock('Turnazioni generali','Cinque persone: i compiti di Chiara sono distribuiti a rotazione. Ogni modifica qui vale per tutto il 2027.')}
- <div class="hintbox" style="margin-bottom:16px">Lunedì e mercoledì: A e B si alternano di settimana in settimana. Martedì: BENJAMIN cucina e i piatti ruotano tra FRACHESCA, FRANCIA, DULCE e FRANCESCO. Giovedì: BENJAMIN lava i piatti e la cucina ruota tra gli stessi quattro. La continuità parte dal 2 novembre 2026.</div>
+ page(`<div class="narrow">${titleBlock('Turnazioni generali',`${CODES.length} persone attive. Ogni modifica qui vale per tutto il 2027.`)}
+ <div class="hintbox" style="margin-bottom:16px">Lunedì e mercoledì seguono i due abbinamenti alternati. Martedì e giovedì hanno rotazioni personalizzabili. Puoi cambiare i responsabili e aggiungere persone da Persone. La continuità parte dal 2 novembre 2026.</div>
  <div class="config-grid"><section class="card config-card"><h3>Lunedì e mercoledì</h3><p>I due giorni usano lo stesso abbinamento per una settimana intera. Poi si passa al secondo abbinamento.</p>${heads}${abLines}</section><section class="card config-card"><h3>Gli altri giorni</h3><p>Martedì e giovedì hanno una parte a rotazione, personalizzabile nei riquadri successivi.</p>${heads}${fixedLines}</section>
- ${turnRotate('tueDish','Piatti del martedì','Compito prima di CHIARA. BENJAMIN continua a cucinare.')}
- ${turnRotate('thuCook','Cucina del giovedì','Compito prima di CHIARA. BENJAMIN continua a lavare i piatti.')}
- ${rot('bath','Pulizia bagno','Ogni mercoledì e sabato. Cinque persone in rotazione.')}${rot('laundry','Lavatrici','Ogni sabato. Tre persone in rotazione.')}${rot('balcony','Pulizia balcone','Ogni venerdì. Due persone a settimane alterne.')}</div>
+ ${turnRotate('tueDish','Piatti del martedì','Rotazione indipendente, personalizzabile anche per le persone aggiunte.')}
+ ${turnRotate('thuCook','Cucina del giovedì','Rotazione indipendente, personalizzabile anche per le persone aggiunte.')}
+ ${rot('bath','Pulizia bagno','Ogni mercoledì e sabato. Rotazione personalizzabile.')}${rot('laundry','Lavatrici','Ogni sabato. Tre persone in rotazione.')}${rot('balcony','Pulizia balcone','Ogni venerdì. Due persone a settimane alterne.')}</div>
  <div class="btnrow" style="margin-top:20px"><button class="btn primary" data-action="go-calendar">← Torna al calendario</button><button class="btn" data-action="pdf-year">↓ PDF intero anno</button></div></div>`)}
-function renderPeople(){page(`<div class="narrow">${titleBlock('Le persone','Cambia i nomi qui: il nuovo nome comparirà in tutte le date, nelle turnazioni e nei PDF.')}<div class="persons-grid">${CODES.map(c=>`<div class="card person-card"><div class="pcode">${c}</div><label for="name-${c}">Persona ${c}</label><input id="name-${c}" class="input" data-person-name="${c}" maxlength="30" value="${esc(state.names[c])}" autocomplete="off"><p class="muted">Il codice ${c} rimane fisso; il nome può cambiare.</p></div>`).join('')}</div><div class="hintbox" style="margin-top:16px">I nomi vengono salvati quando esci dal campo (o premi Invio). Le assegnazioni già modificate continuano a riferirsi alla stessa persona.</div><div class="btnrow" style="margin-top:20px"><button class="btn primary" data-action="go-calendar">← Vai al calendario</button></div></div>`)}
+function renderPeople(){
+ const free='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(c=>!CODES.includes(c));
+ const cards=CODES.map(c=>`<div class="card person-card"><div class="pcode">${c}</div><div class="field"><label for="name-${c}">Nome</label><input id="name-${c}" class="input" data-person-name="${c}" maxlength="30" value="${esc(state.names[c])}" autocomplete="off"></div><div class="field"><label for="letter-${c}">Lettera identificativa</label><select class="select" id="letter-${c}" data-person-letter="${c}">${[c,...free].sort().map(v=>`<option value="${v}" ${v===c?'selected':''}>${v}</option>`).join('')}</select></div><button class="btn danger small" data-action="remove-person" data-code="${c}" ${CODES.length===1?'disabled':''}>Elimina persona</button></div>`).join('');
+ page(`<div class="narrow">${titleBlock('Gestione persone',`Build V1.0.0.2 · ${CODES.length} persone · lettere disponibili da A a Z`)}
+ <div class="hintbox" style="margin-bottom:16px">Puoi aggiungere, eliminare e rinominare persone. Cambiare lettera aggiorna tutti i turni e le assegnazioni di quella persona senza perderle. Quando elimini una persona, i suoi turni vengono ripartiti automaticamente; puoi rifinirli in <b>Turnazioni</b>.</div>
+ <div class="persons-grid">${cards}</div>
+ <section class="card config-card" style="margin-top:16px"><h3>+ Aggiungi persona</h3><div class="two"><div class="field"><label for="newPersonName">Nome</label><input class="input" id="newPersonName" maxlength="30" placeholder="Nome persona"></div><div class="field"><label for="newPersonLetter">Lettera (A–Z)</label><select class="select" id="newPersonLetter" ${free.length?'':'disabled'}>${free.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div></div><button class="btn primary" data-action="add-person" ${free.length?'':'disabled'}>+ Aggiungi persona</button>${free.length?'':'<p class="muted">Sono già occupate tutte le 26 lettere.</p>'}</section>
+ <div class="note" style="margin-top:15px">Le nuove persone entrano automaticamente nella rotazione dei bagni e nei turni redistribuiti del martedì e giovedì. Lavatrici, balcone e altri incarichi rimangono modificabili nella sezione Turnazioni. Nessun dato viene condiviso automaticamente fra telefoni diversi.</div>
+ <div class="btnrow" style="margin-top:20px"><button class="btn primary" data-action="go-calendar">← Vai al calendario</button></div></div>`);
+}
+function addPerson(){
+ const code=$('#newPersonLetter')?.value,name=cleanName($('#newPersonName')?.value);
+ if(!code||CODES.includes(code)||! /^[A-Z]$/.test(code)||!$('#newPersonName')?.value.trim()){notify('Inserisci un nome e una lettera libera');return}
+ CODES.push(code);CODES.sort();state.codes=[...CODES];state.names[code]=name;
+ state.rules.bath.push(code);
+ state.rules.redistributed.tueDish.push(code);
+ state.rules.redistributed.thuCook.push(code);
+ state.version=3;state.build='1.0.0.2';save();renderPeople();notify(`${name} aggiunto/a ai turni`);
+}
+function renameLetter(from,to){
+ if(!CODES.includes(from)||!/[A-Z]/.test(to)||CODES.includes(to))return;
+ const old=state.names[from];delete state.names[from];state.names[to]=old;
+ CODES=CODES.map(c=>c===from?to:c).sort();state.codes=[...CODES];
+ const swap=c=>c===from?to:c;
+ for(const p of state.rules.ab){p.cook=swap(p.cook);p.dish=swap(p.dish)}
+ for(const wd of Object.keys(state.rules.fixed)){state.rules.fixed[wd].cook=swap(state.rules.fixed[wd].cook);state.rules.fixed[wd].dish=swap(state.rules.fixed[wd].dish)}
+ for(const kind of ['tueDish','thuCook'])state.rules.redistributed[kind]=state.rules.redistributed[kind].map(swap);
+ for(const kind of ['bath','laundry','balcony'])state.rules[kind]=state.rules[kind].map(swap);
+ for(const entry of Object.values(state.overrides))for(const t of Object.keys(entry))entry[t]=swap(entry[t]);
+ if(filter===from)filter=to;save();renderPeople();notify(`Lettera ${from} cambiata in ${to}`);
+}
+function removePerson(code){
+ if(!CODES.includes(code)||CODES.length<=1)return;
+ const name=person(code);if(!confirm(`Eliminare ${name} (${code})?\nI suoi turni verranno distribuiti tra le ${CODES.length-1} persone rimaste, anche nelle modifiche manuali. Esporta prima un backup se vuoi conservare lo stato precedente.`))return;
+ CODES=CODES.filter(c=>c!==code);state.codes=[...CODES];delete state.names[code];let index=0;
+ const redistribute=c=>c===code?CODES[(index++)%CODES.length]:c;
+ for(const p of state.rules.ab){p.cook=redistribute(p.cook);p.dish=redistribute(p.dish)}
+ for(const wd of Object.keys(state.rules.fixed)){state.rules.fixed[wd].cook=redistribute(state.rules.fixed[wd].cook);state.rules.fixed[wd].dish=redistribute(state.rules.fixed[wd].dish)}
+ for(const kind of ['tueDish','thuCook']){
+  const arr=state.rules.redistributed[kind].filter(c=>c!==code);
+  state.rules.redistributed[kind]=arr.length?arr:[...CODES];
+ }
+ for(const kind of ['bath','laundry','balcony']){
+  const arr=state.rules[kind].filter(c=>c!==code);
+  state.rules[kind]=arr.length?arr:[...CODES];
+ }
+ for(const entry of Object.values(state.overrides))for(const t of Object.keys(entry))entry[t]=redistribute(entry[t]);
+ if(filter===code)filter='all';save();renderPeople();notify(`${name} eliminato/a. Turni redistribuiti`);
+}
+function renderWaste(){page(`<div class="narrow">${titleBlock('GESTIONE RIFIUTI (WORK IN PROGRESS)','Sezione in preparazione · Build V1.0.0.2')}
+ <section class="card config-card"><div style="font-size:2rem;margin-bottom:8px">♻️</div><h3>La gestione dei rifiuti arriverà prossimamente</h3><p>Qui potremo inserire il calendario ufficiale di raccolta, i tipi di rifiuto, i giorni di conferimento e le turnazioni delle persone.</p><div class="hintbox">Questa funzione è <b>inattiva</b>: non crea incarichi, non modifica il calendario domestico e non aggiunge colonne ai PDF.</div></section></div>`)}
 function renderData(){const edits=Object.keys(state.overrides).length;page(`<div class="narrow">${titleBlock('PDF e dati','Scarica i calendari A4 a colori e conserva una copia delle modifiche del 2027.')}<div class="data-grid">
  <section class="card"><h3>Calendario mensile PDF</h3><p>Una pagina A4 orizzontale con le colonne Cucina, Piatti, Bagno, Lavatrice e Balcone. Colori e impaginazione uniformi.</p><div class="field"><label>Mese</label><select id="pdfMonth" class="select">${MONTHS.map((m,i)=>`<option value="${i}" ${month===i?'selected':''}>${m} 2027</option>`).join('')}</select></div><button class="btn primary" data-action="pdf-month">↓ Scarica PDF mese</button></section>
  <section class="card"><h3>Calendario annuale PDF</h3><p>Dodici pagine A4, una per ogni mese del 2027, con tutti i cambi di turno inseriti nell’app.</p><button class="btn primary" data-action="pdf-year">↓ Scarica PDF 2027 (12 pagine)</button></section>
  <section class="card"><h3>Backup delle modifiche</h3><p>Salva nomi, turnazioni ed eccezioni in un file JSON. Utile per spostare i dati su un altro telefono o prima di cancellare il browser.</p><button class="btn" data-action="backup">↓ Esporta backup JSON</button></section>
  <section class="card"><h3>Ripristina un backup</h3><p>Carica un backup precedentemente esportato. Sostituirà le impostazioni presenti su questo dispositivo.</p><label class="btn" for="importFile">↑ Importa backup JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></section>
- <section class="card"><h3>Ripristina tutte le regole</h3><p>Riporta il calendario alle regole iniziali con cinque persone. Attualmente risultano <b>${edits} giornate</b> con modifiche manuali.</p><button class="btn danger" data-action="reset-all">Ripristina impostazioni iniziali</button></section>
+ <section class="card"><h3>Ripristina tutte le regole</h3><p>Riporta il calendario alle regole iniziali con cinque persone (annulla anche aggiunte, eliminazioni e nuove lettere). Attualmente risultano <b>${edits} giornate</b> con modifiche manuali.</p><button class="btn danger" data-action="reset-all">Ripristina impostazioni iniziali</button></section>
  <section class="card"><h3>Come funziona la memoria</h3><p>L’app salva automaticamente sul dispositivo usando lo spazio locale del browser, anche senza internet. Non è una sincronizzazione cloud.</p><div class="note">Per condividere le modifiche tra dispositivi, esporta il backup JSON e importalo sull’altro dispositivo. Se cancelli i dati del browser, senza backup i turni personali potrebbero andare persi.</div></section>
  </div></div>`)}
 function changeRule(path,val){const [kind,a,t]=path.split('-');if(!CODES.includes(val))return;
  if(kind==='ab')state.rules.ab[+a][t]=val;
  else if(kind==='fixed')state.rules.fixed[+a][t]=val;
- else if(kind==='redistributed'&&['tueDish','thuCook'].includes(a)&&Number.isInteger(+t)&&+t>=0&&+t<4)state.rules.redistributed[a][+t]=val;
+ else if(kind==='redistributed'&&['tueDish','thuCook'].includes(a)&&Number.isInteger(+t)&&+t>=0&&+t<state.rules.redistributed[a].length)state.rules.redistributed[a][+t]=val;
  else if(['bath','laundry','balcony'].includes(kind))state.rules[kind][+a]=val;
  else return;save();notify('Turnazione aggiornata per tutto il 2027');}
 function changeTask(date,task,val){if(!TASKS.some(([t])=>t===task)||!(CODES.includes(val)||val===''))return;const base=baseline(date)[task];if(!state.overrides[date])state.overrides[date]={};if(val===base)delete state.overrides[date][task];else state.overrides[date][task]=val;if(!Object.keys(state.overrides[date]).length)delete state.overrides[date];save();renderCalendar();notify('Modifica salvata per il '+date.slice(8,10)+'/'+date.slice(5,7));}
 function transferDay(){const from=$('#giveFrom')?.value,to=$('#giveTo')?.value;if(!from||!to||from===to){notify('Scegli due persone diverse');return}const a=actual(selected);let num=0;for(const [t] of TASKS)if(a[t]===from){if(!state.overrides[selected])state.overrides[selected]={};state.overrides[selected][t]=to;num++}if(!num){notify(person(from)+' non ha turni in questa giornata');return}save();renderCalendar();notify(`${num} compit${num===1?'o':'i'} trasferit${num===1?'o':'i'} a ${person(to)}`);}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
-function backup(){const obj={...state,exportedAt:new Date().toISOString()};download(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),'Turni_di_Casa_2027_backup.json');notify('Backup JSON scaricato')}
-async function importBackup(file){if(!file)return;try{if(file.size>2000000)throw new Error('File troppo grande');const read=JSON.parse(await file.text());if(read.year!==2027||!read.names||!read.rules||!read.overrides)throw new Error('Backup non valido per il 2027');const old=read.version!==2;const warning=old?'Il backup appartiene alla vecchia versione con Chiara: i suoi turni saranno redistribuiti.':'Importare il backup e sostituire tutte le modifiche attuali?';if(!confirm(warning+'\nLe modifiche attuali verranno sostituite.'))return;state=validated(read);save();render();notify(old?'Backup convertito a cinque persone':'Backup ripristinato correttamente')}catch(e){notify('Impossibile importare: '+e.message)}}
+function backup(){const obj={...state,version:3,build:'1.0.0.2',exportedAt:new Date().toISOString()};download(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),'Turni_di_Casa_2027_backup.json');notify('Backup JSON scaricato')}
+async function importBackup(file){if(!file)return;try{if(file.size>2000000)throw new Error('File troppo grande');const read=JSON.parse(await file.text());if(read.year!==2027||!read.names||!read.rules||!read.overrides)throw new Error('Backup non valido per il 2027');const old=read.version!==3;const warning=old?'Il backup appartiene a una versione precedente e sarà convertito, mantenendo i turni validi.':'Importare il backup e sostituire tutte le modifiche attuali?';if(!confirm(warning+'\nLe modifiche attuali verranno sostituite.'))return;state=validated(read);save();render();notify(old?'Backup convertito alla Build V1.0.0.2':'Backup ripristinato correttamente')}catch(e){notify('Impossibile importare: '+e.message)}}
 // PDF offline: ogni pagina è disegnata su un canvas ad alta risoluzione e inserita come JPEG in un PDF A4.
 // Nessun server, libreria esterna o connessione necessaria.
 const PDF_W=841.89,PDF_H=595.28;
@@ -203,7 +262,7 @@ function drawPage(m){const c=document.createElement('canvas'),ratio=2.5;c.width=
  const text=(s,x,y,font,color,align)=>{g.fillStyle=color;g.font=font;g.textAlign=align||'left';g.textBaseline='middle';g.fillText(String(s),x,y)};
  rect(27,23,29,29,C.blue);rect(27,23,14.5,14.5,C.red);rect(41.5,37.5,14.5,14.5,C.red);rect(39.5,23,4.5,29,'#fff');rect(27,35.2,29,4.5,'#fff');
  text('TURNI DI CASA',69,34,'bold 20px Arial, sans-serif',C.blue);text(`${MONTHS[m].toUpperCase()} 2027`,69,58,'bold 16px Arial, sans-serif',C.navy);
- text('Lunedi - sabato  |  5 persone  |  5 attivita',27,81,'10.4px Arial, sans-serif',C.muted);
+ text(`Lunedi - sabato  |  ${CODES.length} persone  |  5 attivita`,27,81,'10.4px Arial, sans-serif',C.muted);
  rect(PDF_W-127,27,100,27,'#eef4fb');text('CALENDARIO 2027',PDF_W-77,40.5,'bold 9.5px Arial, sans-serif',C.blue,'center');rect(27,91,PDF_W-54,2.5,C.red);
  const xs=[27,106,247,388,529,670,815],h=23,start=108,head=['Data','Cucina','Piatti','Bagno','Lavatrice','Balcone'];const widths=xs.slice(1).map((x,i)=>x-xs[i]);
  xs.slice(0,-1).forEach((x,i)=>rect(x,start,widths[i],h,C.blue));head.forEach((label,i)=>text(label,i===0?xs[i]+9:(xs[i]+xs[i+1])/2,start+h/2,'bold 10.1px Arial, sans-serif','#fff',i===0?'left':'center'));
@@ -218,7 +277,7 @@ function drawPage(m){const c=document.createElement('canvas'),ratio=2.5;c.width=
  for(const x of xs)rect(x-.28,start,.56,h+dates.length*rh,C.line);
  const end=y0+dates.length*rh;rect(27,end,788,.6,C.line);
  const legendY=Math.max(end+14,560);text('Colori: bagno  |  lavatrice  |  balcone',27,legendY,'9.3px Arial, sans-serif',C.muted);text('* = modifica manuale rispetto alla turnazione',PDF_W-27,legendY,'9.3px Arial, sans-serif',C.red,'right');
- rect(27,PDF_H-18,788,.75,C.line);text('TURNI DI CASA   •   Nessun rifiuto   •   PDF A4 orizzontale',27,PDF_H-10.5,'8px Arial, sans-serif',C.muted);text(`${MONTHS[m]} 2027`,PDF_W-27,PDF_H-10.5,'bold 8px Arial, sans-serif',C.blue,'right');
+ rect(27,PDF_H-18,788,.75,C.line);text('TURNI DI CASA   •   Build V1.0.0.2   •   PDF A4 orizzontale',27,PDF_H-10.5,'8px Arial, sans-serif',C.muted);text(`${MONTHS[m]} 2027`,PDF_W-27,PDF_H-10.5,'bold 8px Arial, sans-serif',C.blue,'right');
  const data=c.toDataURL('image/jpeg',.94).split(',')[1],binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);return {w:c.width,h:c.height,bytes};}
 function pdfMake(pages){const enc=new TextEncoder(),chunks=[],offsets=[0];let pos=0;const push=(b)=>{const bytes=typeof b==='string'?enc.encode(b):b;chunks.push(bytes);pos+=bytes.length};const obj=(id,body)=>{offsets[id]=pos;push(`${id} 0 obj\n`);if(Array.isArray(body)){for(const piece of body)push(piece)}else push(body);push('\nendobj\n')};
  const nums=pages.map((_,i)=>3+i*3);push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${pages.length} /Kids [${nums.map(n=>n+' 0 R').join(' ')}] >>`);
@@ -240,10 +299,12 @@ document.addEventListener('click',e=>{
  if(cmd==='prev'||cmd==='next'){month=Math.max(0,Math.min(11,month+(cmd==='prev'?-1:1)));selected=iso(utc(YEAR,month,1));saveMonth();render();return}
  if(cmd==='go-data'||cmd==='go-calendar'){view=cmd==='go-data'?'data':'calendar';render();scrollTo({top:0,behavior:'smooth'});return}
  if(cmd==='transfer'){transferDay();return}
+ if(cmd==='add-person'){addPerson();return}
+ if(cmd==='remove-person'){removePerson(e.target.closest('[data-action]').dataset.code);return}
  if(cmd==='reset-day'){if(!state.overrides[selected])return;delete state.overrides[selected];save();renderCalendar();notify('Turni originali ripristinati');return}
  if(cmd==='pdf-month'||cmd==='pdf-year'){exportPdf(cmd==='pdf-year');return}
  if(cmd==='backup'){backup();return}
- if(cmd==='reset-all'){if(!confirm('Vuoi eliminare TUTTE le modifiche di nomi, regole e giorni del 2027? Prima puoi esportare un backup.'))return;state=defaults();save();render();notify('Impostazioni iniziali ripristinate')}
+ if(cmd==='reset-all'){if(!confirm('Vuoi eliminare TUTTE le modifiche di persone, lettere, nomi, regole e giorni del 2027? Prima puoi esportare un backup.'))return;state=defaults();CODES=[...state.codes];filter='all';save();render();notify('Impostazioni iniziali ripristinate')}
 });
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -252,13 +313,14 @@ document.addEventListener('change',e=>{
  if(t.dataset.dayTask){changeTask(t.dataset.date,t.dataset.dayTask,t.value);return}
  if(t.dataset.rule){changeRule(t.dataset.rule,t.value);return}
  if(t.dataset.personName){state.names[t.dataset.personName]=cleanName(t.value);save();renderPeople();notify('Nome aggiornato in tutti i calendari');return}
+ if(t.dataset.personLetter){renameLetter(t.dataset.personLetter,t.value);return}
  if(t.id==='importFile'){importBackup(t.files?.[0]);t.value=''}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-person-name]'))e.target.blur()});
 if(!localAvailable)$('#saveIndicator').textContent='Salvataggio non disponibile: usa backup JSON';
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
-if(migrated)notify('Aggiornamento: turni di Chiara ridistribuiti; altri dati conservati');
+if(migrated)notify('Build V1.0.0.2: dati della versione precedente conservati');
 })();
 </script>
 <script>

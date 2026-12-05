@@ -1,43 +1,20 @@
-TURNI DI CASA 2027 — AGGIORNAMENTO A CINQUE PERSONE (VERSIONE 2)
+TURNI DI CASA 2027 - BUILD V1.0.0.2
 
-Persone: A FRACHESCA, B FRANCIA, C BENJAMIN, E DULCE, F FRANCESCO.
-CHIARA (D) non partecipa più al calendario, ai menu e ai PDF.
+NOVITA'
+- Nuova icona HD fornita dall'utente, per Android, iPhone e favicon.
+- Sezione GESTIONE RIFIUTI (WORK IN PROGRESS): solo segnaposto, nessun turno rifiuti attivo.
+- Gestione persone: aggiungi/elimina, cambia nome, assegna lettere da A a Z.
+- Lettere e assegnazioni salvate localmente, integrate nel PDF A4 e nel backup JSON.
+- Aggiunta persona: inserita nei turni dei bagni e delle due rotazioni redistribuite.
+- Eliminazione persona: gli incarichi vengono ripartiti sui codici rimasti.
 
-TURNI REDISTRIBUITI
-- Lunedì e mercoledì: FRACHESCA/FRANCIA si alternano ogni settimana in cucina e nei piatti.
-- Martedì: BENJAMIN cucina; i piatti passano a rotazione tra A, B, E, F.
-- Giovedì: BENJAMIN lava i piatti; cucina a rotazione A, B, E, F.
-- Venerdì: DULCE cucina; FRANCESCO lava i piatti.
-- Sabato: FRANCESCO cucina; DULCE lava i piatti.
-- Bagno: mercoledì e sabato, A/B/C/E/F a rotazione.
-- Lavatrici: ogni sabato, A/B/C a rotazione.
-- Balcone: ogni venerdì, A/C a rotazione.
-- Nessuna raccolta rifiuti.
+AGGIORNAMENTO CLOUDFLARE DAL REPOSITORY GITHUB GIA' COLLEGATO
+Repository: marchito1985-droid/turni-casa-aggiornamento_
+Root directory Cloudflare: aggiornamento
+File pubblici da sostituire: aggiornamento/public/*
+Config gia' creata: aggiornamento/wrangler.jsonc
+Non creare un nuovo Worker. Eseguire commit/push sulla branch main; Cloudflare pubblica automaticamente.
 
-SALVATAGGIO E BACKUP
-- Usa esattamente lo STESSO indirizzo Cloudflare/sito della versione precedente.
-- La chiave dati locale è invariata: le eccezioni e i nomi già modificati vengono conservati.
-- Le vecchie assegnazioni di Chiara vengono rimosse e sostituite dai nuovi turni.
-- Una copia del precedente salvataggio a sei persone rimane nel browser con chiave
-  turni-di-casa-v1-2027-backup-6-persone.
-- Esporta sempre un backup JSON prima dell'aggiornamento: PDF e dati > Esporta backup JSON.
-- I vecchi backup a sei persone possono essere importati: l'app li converte automaticamente.
-- Le modifiche restano LOCALI su ogni smartphone; non si sincronizzano fra dispositivi.
-
-AGGIORNAMENTO SULLO SMARTPHONE
-1. Apri Cloudflare e seleziona il progetto già usato per Turni di Casa 2027.
-2. Aggiorna i file del sito mantenendo lo stesso nome/progetto e lo stesso dominio HTTPS.
-3. Se richiesto dal servizio, carica questo ZIP; altrimenti estrailo e carica i file contenuti.
-4. Riapri l'app installata con Internet attivo e, se necessario, chiudi/riapri per aggiornare la cache.
-5. Se rimane la vecchia versione, verifica che il nuovo deploy sia attivo; evita di cancellare
-   i dati del browser o disinstallare l'app prima di esportare il backup.
-
-INSTALLAZIONE
-- Android: apri il sito HTTPS in Chrome, menu > Installa app / Aggiungi a schermata Home.
-- iPhone: apri il sito HTTPS in Safari, Condividi > Aggiungi alla schermata Home.
-- Lo ZIP è una PWA, non un file APK o IPA.
-
-FUNZIONI
-Calendario annuale interattivo, cambio delle regole in tutti i mesi, eccezioni per singola
- giornata, cessione compiti, modifica nomi, backup JSON e PDF A4 mese/anno.
-Icona personalizzata fornita dall'utente, inclusa nelle versioni Android/iPhone.
+PRECAUZIONE: prima di aggiornare, esporta il backup JSON dalla vecchia app.
+La memoria e' locale per ciascun telefono, non condivisa tra dispositivi.
+L'aggiornamento non cambia la chiave localStorage esistente.

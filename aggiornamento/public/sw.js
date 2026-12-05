@@ -1,5 +1,5 @@
 /* Turni di Casa 2027 — risorse locali, nessun accesso a servizi esterni */
-const CACHE='turni-casa-2027-offline-v3-cinque-persone';
+const CACHE='turni-casa-2027-offline-build-1.0.0.2';
 const PREFIX='turni-casa-2027-offline-';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()))});
